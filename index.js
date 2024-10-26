@@ -6,7 +6,7 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-// Serve static HTML/JS/CSS files
+// Serve static HTML/JS/CSS files from the 'public' folder
 app.use(express.static('public'));
 
 // Track participants

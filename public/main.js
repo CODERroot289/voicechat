@@ -1,4 +1,4 @@
-const socket = new WebSocket(`wss://${window.location.host}`);
+const socket = new WebSocket('wss://localhost:3000');
 let localStream;
 let peerConnection;
 let isMuted = false;
@@ -93,11 +93,16 @@ function createPeerConnection() {
 
 // Start the call
 async function startCall() {
+    await getLocalStream();
     const username = document.getElementById('username').value;
     if (!username) {
         alert("Please enter your name before starting the call.");
         return;
     }
+
+    // Save username to localStorage
+    localStorage.setItem('username', username);
+
 
     socket.send(JSON.stringify({ type: 'new-participant', name: username }));
     createPeerConnection();
@@ -113,6 +118,41 @@ function toggleMute() {
     document.getElementById('muteButton').textContent = isMuted ? 'Unmute' : 'Mute';
 }
 
+// Load username from localStorage if it exists
+function loadUsername() {
+    const username = localStorage.getItem('username');
+    if (username) {
+        document.getElementById('username').value = username;
+    }
+}
+// Handle toggle switch change
+function handleToggleSwitch() {
+    const toggleSwitch = document.getElementById('toggleSwitch');
+    toggleSwitch.addEventListener('change', () => {
+        if (toggleSwitch.checked) {
+            console.log('on');
+            localStorage.setItem('autocall', true);
+        }
+        else{localStorage.setItem('autocall', false);}
+    });
+}
+async function autocall(){
+    const _autocall = localStorage.getItem('autocall');
+    const toggleSwitch = document.getElementById('toggleSwitch');
+    if(_autocall == "true"){
+    toggleSwitch.checked = true;
+    await startCall()
+    if (!isMuted)toggleMute()
+
+
+
+
+    }else{
+        if (toggleSwitch.checked=="false"){
+        }
+    } 
+    
+}
 // Event listeners
 document.getElementById('startCall').addEventListener('click', async () => {
     await getLocalStream();
@@ -121,3 +161,10 @@ document.getElementById('startCall').addEventListener('click', async () => {
 
 document.getElementById('muteButton').addEventListener('click', toggleMute);
 document.getElementById('microphoneSelect').addEventListener('change', getLocalStream);
+
+// Load username and set up toggle switch on page load
+window.onload = () => {
+    loadUsername();
+    autocall()
+    handleToggleSwitch();
+};
