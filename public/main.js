@@ -1,4 +1,4 @@
-const socket = new WebSocket('ws://localhost:3000');
+const socket = new WebSocket(`wss://${window.location.host}`);
 let localStream;
 let peerConnection;
 let isMuted = false;
