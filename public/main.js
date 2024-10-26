@@ -1,4 +1,4 @@
-const socket = new WebSocket('wss://localhost:3000');
+const socket = new WebSocket('ws://localhost:3000');
 let localStream;
 let peerConnection;
 let isMuted = false;
@@ -28,6 +28,7 @@ socket.onmessage = async (message) => {
         peerConnection.addIceCandidate(candidate);
     } else if (data.type === 'update-participants') {
         updateParticipantList(data.participants);
+        console.log(data.participants)
     }
 };
 

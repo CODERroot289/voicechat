@@ -20,6 +20,8 @@ wss.on('connection', (ws) => {
         if (data.type === 'new-participant') {
             participants.set(ws, data.name);
             broadcastParticipants();
+            // console.log(data.name)
+
         }
 
         // Broadcast message to other connected clients

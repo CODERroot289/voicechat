@@ -118,21 +118,6 @@ select {
 
     </div>
     <script src="main.js"></script>
-    <script>
-        async function fetchData() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const username = urlParams.get('username') || 'Guest';
 
-            // Fetch the data
-            const response = await fetch(`/data?username=${username}`);
-            const message = await response.text();
-            
-            // Update the HTML
-            console.log(message)
-            // document.getElementById('welcome-message').textContent = message;
-        }
-
-        fetchData();
-    </script>
 </body>
 </html>
