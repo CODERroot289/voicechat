@@ -164,8 +164,8 @@ document.getElementById('muteButton').addEventListener('click', toggleMute);
 document.getElementById('microphoneSelect').addEventListener('change', getLocalStream);
 
 // Load username and set up toggle switch on page load
-window.onload = () => {
+window.onload = async () => {
     loadUsername();
-    autocall()
+    await autocall()
     handleToggleSwitch();
 };
